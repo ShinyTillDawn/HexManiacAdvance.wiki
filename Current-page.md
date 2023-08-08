@@ -71,3 +71,19 @@ When supplying pointers for commands like `msgbox` or `applymovement`, instead o
 In the above sample script, there are 3 uses of the `<auto>` pointer, all of which are after `msgbox` commands. The exact addresses of these text strings are not totally relevant, unless the ROM hacker wanted to reuse the text string for another script.
 
 # Common Commands
+When scripting NPCs or map scripts, there are a handful of commands that will appear inevitably and frequently. Understanding them all will provide a solid foundation to build upon as a ROM hacker continues making more and more sophisticated scripts.
+
+## `lock` and `release`
+Most scripts have these commands to make sure that the player cannot move while the script is running. `lock` stops all player movements while `release` resumes them. To prevent the game from softlocking, place a `release` command before each `end` command if a `lock` command is present at the start of the script. Some macros like `msgbox.npc` have `lock` and `release` bulit in, so having multiple `lock` commands to stop player movements may be necessary, depending on the scenario. Neither command has parameters.
+
+## `faceplayer`
+This command makes the NPC turn around so that they look at the player. It is used after `lock` in most scripts. This command does not have any parameters. The `msgbox.npc` macro has this command built-in.
+
+## `end`
+This command marks the finale of an overworld script. When typing a script without an `end` command, HMA will automatically place an `02` byte, signaling an `end` command at the end of the script, with a few exceptions. If a script has multiple ways to finish due to branching off into sections, then each ending will have an `end` command unless the final command is something like `goto` or `killscript`.
+
+## `move.npc`
+This command will cause a specified NPC to move, face a different direction, and/or emote. It takes two parameters: one for the ID of the NPC (which can be found in the map editor) and a pointer to movement data. (`<auto>` can be used instead of a numerical address.) Movement data is encapsulated in curly braces (`{}`). Typing in movement commands within them will show possible options to autocomplete. Some movement commands are `walk_up`, `face_down`, and `emote_exclamation_mark`. NPCs cannot walk through walls nor leave maps with this command alone.
+
+## `move.player`
+This command is similar to `move.npc`, but the movement commands would apply to the player instead. It takes one parameter: a pointer to movement data. (`<auto>` can be used instead of a numerical address.) The player cannot walk through walls, either.
